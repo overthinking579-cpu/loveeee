@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Queen 👑</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
+
+/* Sections */
+.section {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.active {
+  display: flex;
+}
+
+/* Entrance */
+#home {
+  background: linear-gradient(135deg, #ff9a9e, #fecfef);
+}
+
+/* Questions */
+.question {
+  background: black;
+}
+
+/* Button */
+button {
+  margin: 10px;
+  padding: 12px 25px;
+  border-radius: 25px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+}
+
+/* Input */
+input {
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  text-align: center;
+}
+
+/* Image */
+img {
+  width: 200px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  color: red;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {transform: translateY(100vh);}
+  to {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div id="home" class="section active">
+  <!-- ⚠️ Put your own image in same folder OR remove this line -->
+  <!-- <img src="photo.jpg"> -->
+
+  <h1>👑 Hello, My Dear Queen 👑</h1>
+  <p>I have something special for you…</p>
+  <button onclick="start()">Enter</button>
+</div>
+
+<!-- Q1 -->
+<div id="q1" class="section question">
+  <h2>When did we first meet?</h2>
+
+  <div id="input1">
+    <input id="ans1" placeholder="Enter date">
+    <br><br>
+    <button onclick="checkQ1()">Submit</button>
+  </div>
+
+  <div id="options1" style="display:none;">
+    <p>Choose the correct date 😏</p>
+    <button onclick="optQ1(false)">8/7/2025</button>
+    <button onclick="optQ1(true)">9/7/2025</button>
+    <button onclick="optQ1(false)">10/7/2025</button>
+    <button onclick="optQ1(false)">9/8/2025</button>
+  </div>
+
+  <p id="res1"></p>
+</div>
+
+<!-- Q2 -->
+<div id="q2" class="section question">
+  <h2>Who fell first? 💖</h2>
+  <button onclick="nextQ2('Hmm… maybe 😏 but I fell harder ❤️')">You 😌</button>
+  <button onclick="nextQ2('Yes 😎 and I’d do it again for you 💖')">Me 😎</button>
+  <button onclick="nextQ2('That’s why we’re perfect together 👑')">Both ❤️</button>
+  <p id="res2"></p>
+</div>
+
+<!-- Q3 -->
+<div id="q3" class="section question">
+  <h2>When did I propose to you? 💍</h2>
+  <input id="ans3" placeholder="Enter date">
+  <br><br>
+  <button onclick="checkQ3()">Submit</button>
+  <p id="res3"></p>
+</div>
+
+<!-- Q4 -->
+<div id="q4" class="section question">
+  <h2>Will you always be my Queen? 👑</h2>
+  <button onclick="nextQ4('That’s all I ever wanted to hear 💖')">Yes 👑</button>
+  <button onclick="nextQ4('Then I promise to treat you like one… forever 👑')">Forever ❤️</button>
+  <p id="res4"></p>
+</div>
+
+<!-- LETTER -->
+<div id="final" class="section question">
+  <h2>💌 A Letter For You</h2>
+  <div onclick="openLetter()" style="font-size:60px;cursor:pointer;">💌</div>
+
+  <div id="letter" style="display:none;margin-top:20px;">
+    <p id="l1"></p>
+    <p id="l2"></p>
+    <p id="l3"></p>
+    <p id="eng"></p>
+  </div>
+</div>
+
+<script>
+
+/* Start + navigation */
+function start(){
+  show('q1');
+}
+
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* Q1 */
+function checkQ1(){
+  if(document.getElementById("ans1").value=="9/7/2025"){
+    document.getElementById("res1").innerHTML="Correct ❤️";
+    setTimeout(()=>show("q2"),4000);
+  } else {
+    document.getElementById("input1").style.display="none";
+    document.getElementById("options1").style.display="block";
+    document.getElementById("res1").innerHTML="Try again my Queen 👑";
+  }
+}
+
+function optQ1(correct){
+  if(correct){
+    document.getElementById("res1").innerHTML="Correct ❤️";
+    setTimeout(()=>show("q2"),4000);
+  } else {
+    document.getElementById("res1").innerHTML="Try again my Queen 👑";
+  }
+}
+
+/* Q2 */
+function nextQ2(msg){
+  document.getElementById("res2").innerHTML=msg;
+  setTimeout(()=>show("q3"),4000);
+}
+
+/* Q3 */
+function checkQ3(){
+  if(document.getElementById("ans3").value=="27082025"){
+    document.getElementById("res3").innerHTML="Correct ❤️";
+    setTimeout(()=>show("q4"),4000);
+  } else {
+    document.getElementById("res3").innerHTML="Enter correct date 💖";
+  }
+}
+
+/* Q4 */
+function nextQ4(msg){
+  document.getElementById("res4").innerHTML=msg;
+  setTimeout(()=>show("final"),4000);
+}
+
+/* LETTER */
+function openLetter(){
+  document.getElementById("letter").style.display="block";
+
+  setTimeout(()=>{
+    document.getElementById("l1").innerHTML="You are my whole world 👑❤️🌍";
+  },500);
+
+  setTimeout(()=>{
+    document.getElementById("l2").innerHTML="Every moment with you is special 🥺💖";
+  },2000);
+
+  setTimeout(()=>{
+    document.getElementById("l3").innerHTML="I will always take care of you 🤝💞 and protect you 🛡️❤️";
+  },3500);
+
+  setTimeout(()=>{
+    document.getElementById("eng").innerHTML="Forever yours ❤️‍🔥";
+  },5000);
+}
+
+/* Floating hearts */
+for(let i=0;i<25;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(3+Math.random()*5)+"s";
+  document.body.appendChild(h);
+}
+
+</script>
+
+</body>
+</html>
